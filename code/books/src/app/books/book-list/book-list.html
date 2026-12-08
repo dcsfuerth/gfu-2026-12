@@ -1,6 +1,6 @@
 <!-- <p>book-list works!!</p> -->
 
-<!-- {{ buecher | json }} -->
+{{ buecher | json }}
 
 <p>
   Filter nach '{{ suchwert }}'':
@@ -24,14 +24,14 @@
     </tr>
   </thead>
   <tbody>
-    @for (buch of buecher; track buch.isbn;let idx = $index) {
+    @for (buch of (buecher | bookFilter: suchwert); track buch.isbn;let idx = $index) {
     <tr [style.height.px]="50">
       <td>{{idx+1}}: {{ buch.isbn }}</td>
       <td>{{ buch.titel }}</td>
       <td>
 
         <div [ngStyle]="{'background-color' : buch.price < 15 ? 'green' : 'red' }">
-          {{ buch.price }}
+          {{ buch.price | currency:'EUR':'symbol':'1.2-2' }}
         </div>
       </td>
       @if (coverVisible) {
