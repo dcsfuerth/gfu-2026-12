@@ -1,8 +1,9 @@
 import { NgStyle } from '@angular/common';
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [NgStyle],
+  imports: [NgStyle, FormsModule],
   selector: 'book-list',
   styleUrl: './book-list.css',
   templateUrl: './book-list.html'
@@ -16,6 +17,7 @@ export class BookList {
   coverVisible = true;
   buecherLeer = [];
   imageWidth = 25;
+  suchwert: string = '';
 
   toggleCover() {
     this.coverVisible = !this.coverVisible;

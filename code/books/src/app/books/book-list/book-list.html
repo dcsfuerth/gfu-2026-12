@@ -2,6 +2,12 @@
 
 <!-- {{ buecher | json }} -->
 
+<p>
+  Filter nach '{{ suchwert }}'':
+  <br />
+  <input type="text" [(ngModel)]="suchwert" />
+</p>
+
 <button (click)="toggleCover()">
   Cover {{ coverVisible ? 'aus' : 'ein' }}blenden
 </button>

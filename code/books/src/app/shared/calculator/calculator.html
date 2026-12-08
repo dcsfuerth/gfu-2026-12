@@ -1,0 +1,10 @@
+<p>x: <input type="number" [(ngModel)]="x" /></p>
+<p>y: <input type="number" [(ngModel)]="y" /> </p>
+
+<p>
+  <button (click)="add()">[+]</button>
+  <button (click)="subtract()">[-]</button>
+  <button (click)="clear()">[C]</button>
+</p>
+
+<p>result: {{ result }}</p>
