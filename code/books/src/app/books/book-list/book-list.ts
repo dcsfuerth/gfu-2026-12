@@ -13,11 +13,12 @@ export class BookList {
     { isbn: '1234567891', titel: 'Angular 22', price: 18.99, coverUrl: 'https://m.media-amazon.com/images/I/71xR-hhRjmL._AC_UY218_.jpg' },
   ];
 
+  coverVisible = true;
   buecherLeer = [];
   imageWidth = 25;
 
   toggleCover() {
-    alert('toggleCover');
+    this.coverVisible = !this.coverVisible;
   }
 
   loescheBuch(buch: any) { }

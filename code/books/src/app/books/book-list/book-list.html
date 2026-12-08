@@ -2,7 +2,9 @@
 
 <!-- {{ buecher | json }} -->
 
-<button (click)="toggleCover()">Cover ein/ausblenden</button>
+<button (click)="toggleCover()">
+  Cover {{ coverVisible ? 'aus' : 'ein' }}blenden
+</button>
 
 <table>
   <thead>
@@ -10,12 +12,14 @@
       <th>ISBN</th>
       <th>Titel</th>
       <th>Preis</th>
+      @if (coverVisible) {
       <th>Cover</th>
+      }
     </tr>
   </thead>
   <tbody>
     @for (buch of buecher; track buch.isbn;let idx = $index) {
-    <tr>
+    <tr [style.height.px]="50">
       <td>{{idx+1}}: {{ buch.isbn }}</td>
       <td>{{ buch.titel }}</td>
       <td>
@@ -24,7 +28,9 @@
           {{ buch.price }}
         </div>
       </td>
+      @if (coverVisible) {
       <td><img [src]="buch.coverUrl" [style.width.px]="imageWidth" /></td>
+      }
     </tr>
     }
     @empty {
