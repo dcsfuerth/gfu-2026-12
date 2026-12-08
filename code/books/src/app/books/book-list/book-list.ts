@@ -1,17 +1,23 @@
 import { CurrencyPipe, JsonPipe, NgStyle } from '@angular/common';
-import { ChangeDetectorRef, Component, OnChanges, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Rating } from '../../shared/rating/rating';
 import { Book } from '../book';
 import { BookFilterPipe } from '../book-filter-pipe';
 
 @Component({
-  imports: [NgStyle, FormsModule, CurrencyPipe, JsonPipe, BookFilterPipe],
+  imports: [NgStyle, FormsModule, CurrencyPipe, JsonPipe, BookFilterPipe, Rating],
   selector: 'book-list',
   styleUrl: './book-list.css',
   templateUrl: './book-list.html'
-  // changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class BookList implements OnInit, OnChanges, OnDestroy {
+  up($event: string) {
+    console.log('BookList.up()', $event);
+  }
+  down($event: string) {
+    console.log('BookList.down()', $event);
+  }
 
   buecher: Array<Book> = [
     { isbn: '1234567890', titel: 'Angular 21', price: 14, coverUrl: 'https://m.media-amazon.com/images/I/71rUdxFkaCL._AC_UY218_.jpg', stars: 4.0 },
@@ -19,13 +25,11 @@ export class BookList implements OnInit, OnChanges, OnDestroy {
   ];
 
   coverVisible = true;
-  buecherLeer = [];
   imageWidth = 25;
   suchwert: string = '';
 
-  constructor(changeDetectorRef: ChangeDetectorRef) {
+  constructor() {
     console.log('BookList.constructor()');
-    // changeDetectorRef.markForCheck();
   }
 
   ngOnInit() {
@@ -43,6 +47,4 @@ export class BookList implements OnInit, OnChanges, OnDestroy {
   toggleCover() {
     this.coverVisible = !this.coverVisible;
   }
-
-  loescheBuch(buch: any) { }
 }

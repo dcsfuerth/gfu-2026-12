@@ -21,6 +21,7 @@
       @if (coverVisible) {
       <th>Cover</th>
       }
+      <th>Rating</th>
     </tr>
   </thead>
   <tbody>
@@ -29,7 +30,6 @@
       <td>{{idx+1}}: {{ buch.isbn }}</td>
       <td>{{ buch.titel }}</td>
       <td>
-
         <div [ngStyle]="{'background-color' : buch.price < 15 ? 'green' : 'red' }">
           {{ buch.price | currency:'EUR':'symbol':'1.2-2' }}
         </div>
@@ -37,6 +37,10 @@
       @if (coverVisible) {
       <td><img [src]="buch.coverUrl" [style.width.px]="imageWidth" /></td>
       }
+      <td>
+        <rating [stars]="buch.stars" [id]="buch.isbn" (ratingMinus)="down($event)" (ratingPlus)="up($event)">
+        </rating>
+      </td>
     </tr>
     }
     @empty {
