@@ -1,6 +1,8 @@
-<p>book-list works!!</p>
+<!-- <p>book-list works!!</p> -->
 
-{{ buecher | json }}
+<!-- {{ buecher | json }} -->
+
+<button (click)="toggleCover()">Cover ein/ausblenden</button>
 
 <table>
   <thead>
@@ -8,15 +10,26 @@
       <th>ISBN</th>
       <th>Titel</th>
       <th>Preis</th>
+      <th>Cover</th>
     </tr>
   </thead>
   <tbody>
-    @for (buch of buecher; track buch) {
+    @for (buch of buecher; track buch.isbn;let idx = $index) {
     <tr>
-      <td>{{ buch.isbn }}</td>
+      <td>{{idx+1}}: {{ buch.isbn }}</td>
       <td>{{ buch.titel }}</td>
-      <td>{{ buch.price }}</td>
+      <td>
+
+        <div [ngStyle]="{'background-color' : buch.price < 15 ? 'green' : 'red' }">
+          {{ buch.price }}
+        </div>
+      </td>
+      <td><img [src]="buch.coverUrl" [style.width.px]="imageWidth" /></td>
     </tr>
     }
+    @empty {
+    <tr>
+      <td colspan="3">Keine Bücher vorhanden</td>
+      }
   </tbody>
 </table>
