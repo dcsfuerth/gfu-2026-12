@@ -1,7 +1,8 @@
+import { DecimalPipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  imports: [],
+  imports: [DecimalPipe],
   selector: 'rating',
   styleUrl: './rating.css',
   templateUrl: './rating.html',
@@ -14,7 +15,6 @@ export class Rating {
 
   @Input()
   id = '???';
-
 
   @Output()
   ratingPlus: EventEmitter<string> = new EventEmitter<string>();

@@ -1,9 +1,10 @@
 import { CurrencyPipe, JsonPipe, NgStyle } from '@angular/common';
-import { Component, OnChanges, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Rating } from '../../shared/rating/rating';
 import { Book } from '../book';
 import { BookFilterPipe } from '../book-filter-pipe';
+import { BookData } from '../book-data';
 
 @Component({
   imports: [NgStyle, FormsModule, CurrencyPipe, JsonPipe, BookFilterPipe, Rating],
@@ -12,28 +13,41 @@ import { BookFilterPipe } from '../book-filter-pipe';
   templateUrl: './book-list.html'
 })
 export class BookList implements OnInit, OnChanges, OnDestroy {
-  up($event: string) {
-    console.log('BookList.up()', $event);
-  }
-  down($event: string) {
-    console.log('BookList.down()', $event);
-  }
 
-  buecher: Array<Book> = [
-    { isbn: '1234567890', titel: 'Angular 21', price: 14, coverUrl: 'https://m.media-amazon.com/images/I/71rUdxFkaCL._AC_UY218_.jpg', stars: 4.0 },
-    { isbn: '1234567891', titel: 'Angular 22', price: 18.99, coverUrl: 'https://m.media-amazon.com/images/I/71xR-hhRjmL._AC_UY218_.jpg', stars: 4.5 },
-  ];
+  buecher: Array<Book> = [];
 
   coverVisible = true;
   imageWidth = 25;
   suchwert: string = '';
 
+  private bookData = inject(BookData);
+
   constructor() {
+
     console.log('BookList.constructor()');
+  }
+
+  private changeRating(isbn: string, delta: number) {
+    const buch = this.buecher.find((buch) => buch.isbn === isbn);
+    if (buch) {
+      buch.stars = Math.max(1, Math.min(5, buch.stars + delta));
+      buch.stars = parseFloat(buch.stars.toFixed(1));
+    }
+  }
+
+  up(isbn: string) {
+    console.log('BookList.up()', isbn);
+    this.changeRating(isbn, 0.1);
+  }
+  down(isbn: string) {
+    console.log('BookList.down()', isbn);
+    this.changeRating(isbn, -0.1);
   }
 
   ngOnInit() {
     console.log('BookList.ngOnInit()');
+    // todo laden der Bücher aus dem Service
+    this.buecher = this.bookData.getBooks();
   }
 
   ngOnChanges() {
