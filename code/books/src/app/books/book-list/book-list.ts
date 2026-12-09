@@ -20,14 +20,14 @@ export class BookList implements OnInit, OnChanges, OnDestroy {
   imageWidth = 25;
   suchwert: string = '';
 
-  private bookData = inject(BookData);
+  private bookData: BookData;
 
   constructor() {
-
     console.log('BookList.constructor()');
+    this.bookData = inject(BookData);
   }
 
-  private changeRating(isbn: string, delta: number) {
+  private changeRating(isbn: string, delta: number, minStars: number = 1, maxStars: number = 5) {
     const buch = this.buecher.find((buch) => buch.isbn === isbn);
     if (buch) {
       buch.stars = Math.max(1, Math.min(5, buch.stars + delta));
