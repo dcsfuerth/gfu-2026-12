@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
-import { bookGuardGuard } from './book-guard-guard';
+import { bookGuard } from './book-guard';
 
-describe('bookGuardGuard', () => {
+describe('bookGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) =>
-    TestBed.runInInjectionContext(() => bookGuardGuard(...guardParameters));
+    TestBed.runInInjectionContext(() => bookGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
