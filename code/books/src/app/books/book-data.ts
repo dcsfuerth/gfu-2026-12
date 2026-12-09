@@ -1,19 +1,39 @@
-import { Service } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Book } from './book';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom, Observable } from 'rxjs';
+import { environment } from '../../environments/environment.development';
 
 // @Injectable({ providedIn: 'root' }) // NG21
 @Service() // NG22+
 export class BookData {
 
-  getBooks(): Book[] {
-    return [
-      { isbn: '1234567890', titel: 'Angular 21', price: 14, coverUrl: 'https://m.media-amazon.com/images/I/71rUdxFkaCL._AC_UY218_.jpg', stars: 4.0 },
-      { isbn: '1234567891', titel: 'Angular 22', price: 18.99, coverUrl: 'https://m.media-amazon.com/images/I/71xR-hhRjmL._AC_UY218_.jpg', stars: 4.5 },
-    ];
+  private readonly BASE_URL = environment.backendUrl;
+
+  private httpClient = inject(HttpClient);
+
+  async getBooksAsync(): Promise<Book[]> {
+    const result = await this.getBooks()
+    return result;
   }
 
-  getBook(isbn: string): Book | undefined {
-    return this.getBooks().find((buch) => buch.isbn === isbn);
+  getBooks(): Promise<Book[]> {
+    const result = firstValueFrom(this.getBooksAsObservable());
+    return result;
+  }
+
+  getBooksAsObservable(): Observable<Book[]> {
+    return this.httpClient.get<Book[]>(this.BASE_URL);
+  }
+
+  async getBook(isbn: string): Promise<Book | undefined> {
+    const url = `${this.BASE_URL}/${isbn}`;
+    return await firstValueFrom(this.httpClient.get<Book>(url));
+  }
+
+  async deleteBook(isbn: string): Promise<Book | undefined> {
+    const url = `${this.BASE_URL}/${isbn}`;
+    return await firstValueFrom(this.httpClient.delete<Book>(url));
   }
 
 }

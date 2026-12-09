@@ -1,18 +1,21 @@
 import { CurrencyPipe, JsonPipe, NgStyle } from '@angular/common';
-import { Component, inject, OnChanges, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Rating } from '../../shared/rating/rating';
 import { Book } from '../book';
-import { BookFilterPipe } from '../book-filter-pipe';
 import { BookData } from '../book-data';
+import { BookFilterPipe } from '../book-filter-pipe';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [NgStyle, FormsModule, CurrencyPipe, JsonPipe, BookFilterPipe, Rating],
-  selector: 'book-list',
+  imports: [NgStyle, FormsModule, CurrencyPipe, JsonPipe, BookFilterPipe, Rating, RouterLink],
+  // selector: 'book-list',
   styleUrl: './book-list.css',
-  templateUrl: './book-list.html'
+  templateUrl: './book-list.html',
 })
 export class BookList implements OnInit, OnChanges, OnDestroy {
+
+  private changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
 
   buecher: Array<Book> = [];
 
@@ -44,10 +47,20 @@ export class BookList implements OnInit, OnChanges, OnDestroy {
     this.changeRating(isbn, -0.1);
   }
 
-  ngOnInit() {
+  async ngOnInit() {
     console.log('BookList.ngOnInit()');
     // todo laden der Bücher aus dem Service
-    this.buecher = this.bookData.getBooks();
+    // this.buecher = this.bookData.getBooks();
+
+    // this.bookData.getBooks().then((buecherAusBackend) => {
+    //   console.log('BookList.ngOnInit() buecherAusBackend', buecherAusBackend);
+    //   this.buecher = buecherAusBackend;
+    //   this.changeDetectorRef.markForCheck();
+    // });
+
+    this.buecher = await this.bookData.getBooksAsync();
+    this.changeDetectorRef.markForCheck();
+
   }
 
   ngOnChanges() {

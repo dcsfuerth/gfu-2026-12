@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { BookList } from './books/book-list/book-list';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component(
   {
-    imports: [RouterOutlet, BookList],
+    imports: [RouterOutlet, RouterLink],
     selector: 'books-root',
     styleUrl: './app.css',
     templateUrl: './app.html'

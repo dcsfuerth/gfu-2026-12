@@ -27,7 +27,10 @@
   <tbody>
     @for (buch of (buecher | bookFilter: suchwert); track buch.isbn;let idx = $index) {
     <tr [style.height.px]="50">
-      <td>{{idx+1}}: {{ buch.isbn }}</td>
+      <td><a [routerLink]="['/book', buch.isbn]">{{ buch.isbn }}</a></td>
+
+
+
       <td>{{ buch.titel }}</td>
       <td>
         <div [ngStyle]="{'background-color' : buch.price < 15 ? 'green' : 'red' }">
@@ -38,10 +41,7 @@
       <td><img [src]="buch.coverUrl" [style.width.px]="imageWidth" /></td>
       }
       <td>
-        <rating
-          [stars]="buch.stars" [id]="buch.isbn"
-          (ratingMinus)="down($event)"
-          (ratingPlus)="up($event)">
+        <rating [stars]="buch.stars" [id]="buch.isbn" (ratingMinus)="down($event)" (ratingPlus)="up($event)">
         </rating>
       </td>
     </tr>

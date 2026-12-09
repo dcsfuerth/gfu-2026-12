@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 
 @Component({
   imports: [DecimalPipe],
@@ -7,8 +7,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './rating.css',
   templateUrl: './rating.html',
 })
-export class Rating {
-
+export class Rating implements OnChanges {
 
   @Input()
   stars = 42;
@@ -30,4 +29,9 @@ export class Rating {
     console.log('Rating.minus()', this.id);
     this.ratingMinus.emit(this.id);
   }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log('Rating.ngOnChanges()', changes);
+  }
+
 }
