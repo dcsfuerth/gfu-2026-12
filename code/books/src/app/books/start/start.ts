@@ -1,6 +1,6 @@
 import { AsyncPipe, JsonPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { filter, map, of, Subject, timer } from 'rxjs';
+import { filter, map, Observable, ReplaySubject, Subject, Subscription, takeUntil, timer } from 'rxjs';
 
 @Component({
   imports: [AsyncPipe, JsonPipe],
@@ -10,6 +10,11 @@ import { filter, map, of, Subject, timer } from 'rxjs';
 export class Start {
   protected obs1$ = timer(0, 500);
 
+  destroy$ = new Subject();
+
+  obs3$: Observable<number> | null = null;
+
+  mySubs$: Subscription[] = [];
   constructor() {
 
     const observer = {
@@ -18,28 +23,35 @@ export class Start {
       complete: () => console.log('COMPLETE') // Fertig
     };
 
-    // this.obs1$.subscribe((wert) => { console.log(wert) });
-    // this.obs1$.subscribe(observer);
+    // const obs2$ = this.obs1$.pipe(
+    //   filter((x) => x % 2 === 0), // nur gerade
+    // )
 
-    const obs2$ = this.obs1$.pipe(
-      filter((x) => x % 2 === 0), // nur gerade
-    )
+    // this.obs3$ = obs2$.pipe(
+    //   map((x) => x * 10), // ver-10-fachen
+    //   // takeUntil(this.destroy$)
+    // );
 
-    const obs3$ = obs2$.pipe(
-      map((x) => x * 10) // ver-10-fachen
-    );
+    // this.obs3$.subscribe(console.log);
 
-    const mySubject$ = new Subject();
+    const mySubject$ = new ReplaySubject(30000);
+    mySubject$.next(41);
     mySubject$.next(42);
+    mySubject$.next(43);
+    mySubject$.next(44);
+
     mySubject$.subscribe(console.log);
 
-    // mySubject$.pipe(filter((x) => x % 2 === 0));
-    mySubject$.next(43);
-
-
-    // obs3$.subscribe(observer);
-
-
+    // this.mySubs$.push(this.obs1$.subscribe(console.log));
   }
+
+  ngOnInit() {
+  }
+
+  ngOnDestroy() {
+    // this.mySubs$.forEach(s => s.unsubscribe);
+    // this.destroy$.next('hes dead jim');
+  }
+
 
 }
