@@ -1,15 +1,13 @@
-import { CurrencyPipe, JsonPipe, NgStyle } from '@angular/common';
+import { CurrencyPipe, NgStyle } from '@angular/common';
 import { ChangeDetectorRef, Component, inject, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { Rating } from '../../shared/rating/rating';
 import { Book } from '../book';
 import { BookData } from '../book-data';
-import { BookFilterPipe } from '../book-filter-pipe';
-import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [NgStyle, FormsModule, CurrencyPipe, JsonPipe, BookFilterPipe, Rating, RouterLink, ReactiveFormsModule],
-  // selector: 'book-list',
+  imports: [NgStyle, FormsModule, CurrencyPipe, Rating, RouterLink, ReactiveFormsModule],
   styleUrl: './book-list.css',
   templateUrl: './book-list.html',
 })
