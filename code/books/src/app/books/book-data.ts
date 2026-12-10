@@ -31,9 +31,19 @@ export class BookData {
     return await firstValueFrom(this.httpClient.get<Book>(url));
   }
 
+  searchBook(suchwert: string): Observable<Book[]> {
+    // GET /posts?title:contains=hello
+    const url = `${this.BASE_URL}?titel_like=${suchwert}`;
+    console.log({ url });  // "url":url
+    return this.httpClient.get<Book[]>(url);
+  }
+
   async deleteBook(isbn: string): Promise<Book | undefined> {
     const url = `${this.BASE_URL}/${isbn}`;
     return await firstValueFrom(this.httpClient.delete<Book>(url));
   }
+
+
+
 
 }

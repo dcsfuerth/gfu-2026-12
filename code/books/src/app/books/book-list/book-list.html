@@ -1,12 +1,14 @@
-<!-- <p>book-list works!!</p> -->
+<form [formGroup]="searchForm">
+  <p>
+    Filter nach '{{ suchwert }}'':
+    <br />
+    <input type="text" required="required" formControlName="searchText" [(ngModel)]="suchwert" />
+  </p>
 
-{{ buecher | json }}
-
-<p>
-  Filter nach '{{ suchwert }}'':
-  <br />
-  <input type="text" [(ngModel)]="suchwert" />
-</p>
+  @if(searchForm.get('searchText')!.errors) {
+  Bitte geben Sie den Suchbegriff mit >=3 Zeichen ein
+  }
+</form>
 
 <button (click)="toggleCover()">
   Cover {{ coverVisible ? 'aus' : 'ein' }}blenden
@@ -25,7 +27,9 @@
     </tr>
   </thead>
   <tbody>
-    @for (buch of (buecher | bookFilter: suchwert); track buch.isbn;let idx = $index) {
+    <!-- @for (buch of (buecher | bookFilter: suchwert); track buch.isbn;let idx = $index) {-->
+
+    @for (buch of buecher; track buch.isbn;let idx = $index) {
     <tr [style.height.px]="50">
       <td><a [routerLink]="['/book', buch.isbn]">{{ buch.isbn }}</a></td>
 
@@ -41,8 +45,7 @@
       <td><img [src]="buch.coverUrl" [style.width.px]="imageWidth" /></td>
       }
       <td>
-        <rating [stars]="buch.stars" [id]="buch.isbn"
-        (ratingMinus)="down($event)" (ratingPlus)="up($event)">
+        <rating [stars]="buch.stars" [id]="buch.isbn" (ratingMinus)="down($event)" (ratingPlus)="up($event)">
         </rating>
       </td>
     </tr>

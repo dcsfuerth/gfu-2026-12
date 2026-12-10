@@ -1,6 +1,6 @@
 import { CurrencyPipe, JsonPipe, NgStyle } from '@angular/common';
 import { ChangeDetectorRef, Component, inject, OnChanges, OnDestroy, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Rating } from '../../shared/rating/rating';
 import { Book } from '../book';
 import { BookData } from '../book-data';
@@ -8,7 +8,7 @@ import { BookFilterPipe } from '../book-filter-pipe';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [NgStyle, FormsModule, CurrencyPipe, JsonPipe, BookFilterPipe, Rating, RouterLink],
+  imports: [NgStyle, FormsModule, CurrencyPipe, JsonPipe, BookFilterPipe, Rating, RouterLink, ReactiveFormsModule],
   // selector: 'book-list',
   styleUrl: './book-list.css',
   templateUrl: './book-list.html',
@@ -16,6 +16,8 @@ import { RouterLink } from '@angular/router';
 export class BookList implements OnInit, OnChanges, OnDestroy {
 
   private changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
+
+  searchForm: FormGroup;
 
   buecher: Array<Book> = [];
 
@@ -25,10 +27,28 @@ export class BookList implements OnInit, OnChanges, OnDestroy {
 
   private bookData: BookData;
 
+  fb: FormBuilder = inject(FormBuilder);
+
   constructor() {
+    this.searchForm = new FormGroup({
+      searchText: new FormControl('', Validators.minLength(3))
+    });
+
+    // äussere Observable
+    this.searchForm.valueChanges.subscribe((value) => this.updateListe(value['searchText']))
+
     console.log('BookList.constructor()');
     this.bookData = inject(BookData);
   }
+
+  updateListe(daten: string) {
+    // innere Observable
+    this.bookData.searchBook(daten).subscribe((result) => {
+      this.buecher = result;
+      this.changeDetectorRef.markForCheck();
+    });
+  }
+
 
   private changeRating(isbn: string, delta: number, minStars: number = 1, maxStars: number = 5) {
     const buch = this.buecher.find((buch) => buch.isbn === isbn);
