@@ -1,5 +1,6 @@
 <p>Willkommen bei den Büchern</p>
 
-<!-- {{obs1$ | async | json}} -->
-
-{{obs1$ | async}}
+Zähler: {{count$ | async }}
+<button (click)="plus()">[+]</button>
+<button (click)="minus()">[-]</button>
+<button (click)="clear()">[C]</button>
