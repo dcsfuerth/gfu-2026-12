@@ -1,6 +1,6 @@
 import { AsyncPipe, JsonPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { filter, map, of, timer } from 'rxjs';
+import { filter, map, of, Subject, timer } from 'rxjs';
 
 @Component({
   imports: [AsyncPipe, JsonPipe],
@@ -29,6 +29,12 @@ export class Start {
       map((x) => x * 10) // ver-10-fachen
     );
 
+    const mySubject$ = new Subject();
+    mySubject$.next(42);
+    mySubject$.subscribe(console.log);
+
+    // mySubject$.pipe(filter((x) => x % 2 === 0));
+    mySubject$.next(43);
 
 
     // obs3$.subscribe(observer);
