@@ -41,7 +41,8 @@
       <td><img [src]="buch.coverUrl" [style.width.px]="imageWidth" /></td>
       }
       <td>
-        <rating [stars]="buch.stars" [id]="buch.isbn" (ratingMinus)="down($event)" (ratingPlus)="up($event)">
+        <rating [stars]="buch.stars" [id]="buch.isbn"
+        (ratingMinus)="down($event)" (ratingPlus)="up($event)">
         </rating>
       </td>
     </tr>
