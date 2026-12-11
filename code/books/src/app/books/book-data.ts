@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core';
 import { Book } from './book';
 import { HttpClient } from '@angular/common/http';
-import { firstValueFrom, Observable } from 'rxjs';
+import { firstValueFrom, Observable, of } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 
 // @Injectable({ providedIn: 'root' }) // NG21
@@ -23,7 +23,8 @@ export class BookData {
   }
 
   getBooksAsObservable(): Observable<Book[]> {
-    return this.httpClient.get<Book[]>(this.BASE_URL);
+    return of([]);
+    //    return this.httpClient.get<Book[]>(this.BASE_URL);
   }
 
   async getBook(isbn: string): Promise<Book | undefined> {
@@ -32,7 +33,13 @@ export class BookData {
   }
 
   searchBook(suchwert: string): Observable<Book[]> {
-    // GET /posts?title:contains=hello
+
+    console.log({ suchwert });
+
+    if (!suchwert || suchwert.length < 3) {
+      return of([]);
+    }
+
     const url = `${this.BASE_URL}?titel_like=${suchwert}`;
     console.log({ url });  // "url":url
     return this.httpClient.get<Book[]>(url);

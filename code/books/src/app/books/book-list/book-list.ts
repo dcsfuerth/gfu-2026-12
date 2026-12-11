@@ -1,4 +1,4 @@
-import { CurrencyPipe, NgStyle } from '@angular/common';
+import { CurrencyPipe, JsonPipe, NgStyle } from '@angular/common';
 import { ChangeDetectorRef, Component, inject, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -7,7 +7,7 @@ import { Book } from '../book';
 import { BookData } from '../book-data';
 
 @Component({
-  imports: [NgStyle, FormsModule, CurrencyPipe, Rating, RouterLink, ReactiveFormsModule],
+  imports: [NgStyle, FormsModule, CurrencyPipe, Rating, RouterLink, ReactiveFormsModule, JsonPipe],
   styleUrl: './book-list.css',
   templateUrl: './book-list.html',
 })
@@ -33,7 +33,11 @@ export class BookList implements OnInit, OnChanges, OnDestroy {
     });
 
     // äussere Observable
-    this.searchForm.valueChanges.subscribe((value) => this.updateListe(value['searchText']))
+    this.searchForm.valueChanges.subscribe((value) => {
+      console.log(value);
+      const neuerWert = value['searchText'];
+      this.updateListe(neuerWert);
+    })
 
     console.log('BookList.constructor()');
     this.bookData = inject(BookData);

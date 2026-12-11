@@ -5,11 +5,17 @@
     <input type="text" required="required" formControlName="searchText" [(ngModel)]="suchwert" />
   </p>
 
+  <!--
+  valid: {{searchForm.valid}}<br />
+  fehler: {{searchForm.get('searchText')!.errors | json}}<br />
+  -->
+
   @if(searchForm.get('searchText')!.errors) {
   Bitte geben Sie den Suchbegriff mit >=3 Zeichen ein
   }
-</form>
 
+</form>
+<br />
 <button (click)="toggleCover()">
   Cover {{ coverVisible ? 'aus' : 'ein' }}blenden
 </button>
