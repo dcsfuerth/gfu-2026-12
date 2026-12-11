@@ -18,7 +18,11 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [{
+    name: 'chromium', use: { ...devices['Desktop Chrome'] },
+  }, {
+    name: 'webkit', use: { ...devices['Desktop Safari'] },
+  }],
   webServer: {
     command: 'npm start', // ng serve
     url: 'http://localhost:4200',

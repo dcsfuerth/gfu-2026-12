@@ -32,9 +32,8 @@ test.describe('Navigation', () => {
     await expect(page.getByText('result: 0')).toBeVisible();
   });
 
-  test('unbekannte Route zeigt keinen Inhalt (keine Wildcard-Route)', async ({ page }) => {
+  test('unbekannte Route zeigt Meldung "unbekannte Seite" (Wildcard-Route)', async ({ page }) => {
     await page.goto('/gibt-es-nicht');
-    await expect(page.getByRole('heading', { name: 'Hello, books' })).toBeVisible();
-    await expect(page.getByText('Willkommen bei den Büchern')).toHaveCount(0);
+    await expect(page.getByText('Unbekannte Seite ...')).toHaveCount(1);
   });
 });

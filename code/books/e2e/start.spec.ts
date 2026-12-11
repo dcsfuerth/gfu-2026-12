@@ -29,6 +29,7 @@ test.describe('Startseite (NgRx-Zähler)', () => {
   });
 
   test('Store-Zustand überlebt die Navigation innerhalb der App', async ({ page }) => {
+    await page.getByRole('button', { name: '[C]' }).click();
     await page.getByRole('button', { name: '[+]' }).click();
     await page.getByRole('link', { name: 'Rechner' }).click();
     await page.getByRole('link', { name: 'Start' }).click();
