@@ -1,8 +1,0 @@
-{
-  "run_id": "dff23d11-d2b6-410f-89f4-5ca5eedd2813-6",
-  "spawn_error": {
-    "argv0": "claude",
-    "returncode": 1,
-    "stderr_tail": ""
-  }
-}
