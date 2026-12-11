@@ -1,8 +1,9 @@
 import { createAction, createReducer, on, Store } from '@ngrx/store';
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { of } from 'rxjs';
 import { increment, decrement, reset } from './state';
+import { Book } from '../book';
 
 @Component({
   imports: [AsyncPipe],
@@ -10,7 +11,11 @@ import { increment, decrement, reset } from './state';
   templateUrl: './start.html',
 })
 export class Start {
+
   count$ = of(0);
+
+  anzahl = signal(0);
+  buch = signal<Book | null>(null);
 
   plus() {
     const action = increment();
@@ -29,6 +34,14 @@ export class Start {
     this.count$ = store.select((state) => state.count);
   }
 
-
+  plusSignal() {
+    this.anzahl.set(this.anzahl() + 1);
+  }
+  minusSignal() {
+    this.anzahl.update((alterWert) => alterWert - 1);
+  }
+  clearSignal() {
+    this.anzahl.set(0);
+  }
 
 }

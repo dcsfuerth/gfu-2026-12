@@ -4,3 +4,11 @@ Zähler: {{count$ | async }}
 <button (click)="plus()">[+]</button>
 <button (click)="minus()">[-]</button>
 <button (click)="clear()">[C]</button>
+
+<hr />
+<br />
+Anzahl: {{ anzahl() }}
+<br />
+<button (click)="plusSignal()">[+]</button>
+<button (click)="minusSignal()">[-]</button>
+<button (click)="clearSignal()">[C]</button>
