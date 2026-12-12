@@ -1,7 +1,12 @@
-input.ng-invalid.ng-dirty {
-  border: 1px solid red;
+input.invalid {
+  border: 1px solid #c00000;
 }
 
-input.ng-valid.ng-dirty {
-  border: 1px solid green;
+input.valid {
+  border: 1px solid #006400;
+}
+
+.error {
+  margin-left: 0.5rem;
+  color: #c00000;
 }

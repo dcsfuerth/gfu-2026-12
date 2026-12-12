@@ -1,10 +1,44 @@
-<p>x: <input required type="number" [(ngModel)]="x" /></p>
-<p>y: <input required type="number" [(ngModel)]="y" /> </p>
-
 <p>
-  <button (click)="add()">[+]</button>
-  <button (click)="subtract()">[-]</button>
-  <button (click)="clear()">[C]</button>
+  <label for="calc-x">x:</label>
+  <input
+    id="calc-x"
+    type="number"
+    [formField]="calcForm.x"
+    [class.invalid]="calcForm.x().invalid() && calcForm.x().dirty()"
+    [class.valid]="calcForm.x().valid() && calcForm.x().dirty()"
+    [attr.aria-describedby]="calcForm.x().invalid() ? 'calc-x-error' : null"
+  />
+  @if (calcForm.x().invalid() && calcForm.x().dirty()) {
+    <span id="calc-x-error" class="error">
+      @for (error of calcForm.x().errors(); track error.kind) {
+        {{ error.message }}
+      }
+    </span>
+  }
+</p>
+<p>
+  <label for="calc-y">y:</label>
+  <input
+    id="calc-y"
+    type="number"
+    [formField]="calcForm.y"
+    [class.invalid]="calcForm.y().invalid() && calcForm.y().dirty()"
+    [class.valid]="calcForm.y().valid() && calcForm.y().dirty()"
+    [attr.aria-describedby]="calcForm.y().invalid() ? 'calc-y-error' : null"
+  />
+  @if (calcForm.y().invalid() && calcForm.y().dirty()) {
+    <span id="calc-y-error" class="error">
+      @for (error of calcForm.y().errors(); track error.kind) {
+        {{ error.message }}
+      }
+    </span>
+  }
 </p>
 
-<p>result: {{ result }}</p>
+<p>
+  <button type="button" (click)="add()">[+]</button>
+  <button type="button" (click)="subtract()">[-]</button>
+  <button type="button" (click)="clear()">[C]</button>
+</p>
+
+<p aria-live="polite">result: {{ result() }}</p>

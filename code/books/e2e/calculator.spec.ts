@@ -5,9 +5,9 @@ test.describe('Rechner', () => {
     await page.goto('/calc');
   });
 
-  // Die Felder haben (noch) kein Label → <input type="number"> hat die Rolle "spinbutton"
-  const feldX = (page: import('@playwright/test').Page) => page.getByRole('spinbutton').nth(0);
-  const feldY = (page: import('@playwright/test').Page) => page.getByRole('spinbutton').nth(1);
+  // Die Felder haben ein <label for="…"> → Zugriff über den zugänglichen Namen
+  const feldX = (page: import('@playwright/test').Page) => page.getByLabel('x:');
+  const feldY = (page: import('@playwright/test').Page) => page.getByLabel('y:');
 
   test('addiert zwei Zahlen', async ({ page }) => {
     await feldX(page).fill('5');
