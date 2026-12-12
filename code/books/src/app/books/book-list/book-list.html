@@ -35,7 +35,7 @@
   <tbody>
     <!-- @for (buch of (buecher | bookFilter: suchwert); track buch.isbn;let idx = $index) {-->
 
-    @for (buch of buecher; track buch.isbn;let idx = $index) {
+    @for (buch of buecher(); track buch.isbn;let idx = $index) {
     <tr [style.height.px]="50">
       <td><a [routerLink]="['/book', buch.isbn]">{{ buch.isbn }}</a></td>
 
@@ -51,7 +51,8 @@
       <td><img [src]="buch.coverUrl" [style.width.px]="imageWidth" /></td>
       }
       <td>
-        <rating [stars]="buch.stars" [id]="buch.isbn" (ratingMinus)="down($event)" (ratingPlus)="up($event)">
+        <rating [stars]="buch.stars" [id]="buch.isbn" (ratingMinus)="down($event)" (ratingPlus)="up($event)"
+        (ratingPlusSignal)="upSignal($event)"        >
         </rating>
       </td>
     </tr>

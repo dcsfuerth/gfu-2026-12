@@ -1,4 +1,5 @@
-<span>{{ stars | number: '1.1-1'}}
+<span>{{ stars() | number: '1.1-1'}}
   <button (click)='plus()'>[+]</button>
   <button (click)='minus()'>[-]</button>
+  {{prozent().toFixed(1)}}
 </span>

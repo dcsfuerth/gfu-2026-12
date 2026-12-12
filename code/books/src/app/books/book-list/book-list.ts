@@ -1,5 +1,5 @@
 import { CurrencyPipe, JsonPipe, NgStyle } from '@angular/common';
-import { ChangeDetectorRef, Component, inject, OnChanges, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnChanges, OnDestroy, OnInit, signal, Signal, WritableSignal } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Rating } from '../../shared/rating/rating';
@@ -7,17 +7,20 @@ import { Book } from '../book';
 import { BookData } from '../book-data';
 
 @Component({
-  imports: [NgStyle, FormsModule, CurrencyPipe, Rating, RouterLink, ReactiveFormsModule, JsonPipe],
+  imports: [NgStyle, FormsModule, CurrencyPipe, Rating, RouterLink, ReactiveFormsModule],
   styleUrl: './book-list.css',
   templateUrl: './book-list.html',
 })
 export class BookList implements OnInit, OnChanges, OnDestroy {
+  upSignal(isbn: string) {
+    console.log('BookList.upSignal()', isbn);
+  }
 
   private changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
 
   searchForm: FormGroup;
 
-  buecher: Array<Book> = [];
+  buecher: WritableSignal<Book[]> = signal([]);
 
   coverVisible = true;
   imageWidth = 25;
@@ -46,14 +49,12 @@ export class BookList implements OnInit, OnChanges, OnDestroy {
   updateListe(daten: string) {
     // innere Observable
     this.bookData.searchBook(daten).subscribe((result) => {
-      this.buecher = result;
-      this.changeDetectorRef.markForCheck();
+      this.buecher.set(result);
     });
   }
 
-
   private changeRating(isbn: string, delta: number, minStars: number = 1, maxStars: number = 5) {
-    const buch = this.buecher.find((buch) => buch.isbn === isbn);
+    const buch = this.buecher().find((buch) => buch.isbn === isbn);
     if (buch) {
       buch.stars = Math.max(1, Math.min(5, buch.stars + delta));
       buch.stars = parseFloat(buch.stars.toFixed(1));
@@ -71,17 +72,7 @@ export class BookList implements OnInit, OnChanges, OnDestroy {
 
   async ngOnInit() {
     console.log('BookList.ngOnInit()');
-    // todo laden der Bücher aus dem Service
-    // this.buecher = this.bookData.getBooks();
-
-    // this.bookData.getBooks().then((buecherAusBackend) => {
-    //   console.log('BookList.ngOnInit() buecherAusBackend', buecherAusBackend);
-    //   this.buecher = buecherAusBackend;
-    //   this.changeDetectorRef.markForCheck();
-    // });
-
-    this.buecher = await this.bookData.getBooksAsync();
-    this.changeDetectorRef.markForCheck();
+    this.buecher.set(await this.bookData.getBooksAsync());
 
   }
 

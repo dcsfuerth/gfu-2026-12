@@ -1,6 +1,6 @@
 import { createAction, createReducer, on, Store } from '@ngrx/store';
 import { AsyncPipe } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import { of } from 'rxjs';
 import { increment, decrement, reset } from './state';
 import { Book } from '../book';
@@ -32,6 +32,10 @@ export class Start {
 
   constructor(private store: Store<{ count: number }>) {
     this.count$ = store.select((state) => state.count);
+
+    effect(() => {
+      console.log('counter value', this.anzahl());
+    });
   }
 
   plusSignal() {
